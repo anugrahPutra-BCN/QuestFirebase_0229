@@ -19,4 +19,10 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel()
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
-   
+
+    /* Fungsi untuk menyimpan data yang di-entry */
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        uiStateSiswa =
+            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
+    }
+
